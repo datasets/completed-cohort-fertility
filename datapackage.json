@@ -236,23 +236,6 @@
             "strokeDasharray": "4,3"
           },
           {
-            "type": "text",
-            "staticData": [
-              {
-                "birth_year": 1931,
-                "v": 2.1,
-                "t": "Replacement level, about 2.1"
-              }
-            ],
-            "x": "birth_year",
-            "y": "v",
-            "text": "t",
-            "dy": -7,
-            "textAnchor": "start",
-            "fontSize": 10,
-            "fill": "#6b7280"
-          },
-          {
             "type": "line",
             "x": "birth_year",
             "y": "united_states",
@@ -271,9 +254,9 @@
             "x": "birth_year",
             "y": "v",
             "text": "t",
-            "dx": 6,
-            "dy": 0,
-            "textAnchor": "start",
+            "dx": 0,
+            "dy": -10,
+            "textAnchor": "end",
             "fontSize": 11,
             "fill": "#1d4ed8"
           },
@@ -403,7 +386,8 @@
             "fill": "#111827"
           }
         ]
-      }
+      },
+      "description": "Completed fertility of women born each year, by country. Dashed line: replacement level, about 2.1 children per woman."
     }
   ]
 }
