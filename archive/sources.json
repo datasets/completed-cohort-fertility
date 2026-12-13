@@ -1,0 +1,29 @@
+{
+  "retrieved": "2026-12-13",
+  "files": [
+    {
+      "name": "owid-cohort-fertility-rate.csv",
+      "url": "https://ourworldindata.org/grapher/cohort-fertility-rate.csv?v=1&csvType=full&useColumnShortNames=true",
+      "bytes": 31955,
+      "sha256": "fdfa841c8570ad3bfe246d6a2e388e5476145eefe06250f9e389d3a0a5e67010"
+    },
+    {
+      "name": "owid-cohort-fertility-rate.metadata.json",
+      "url": "https://ourworldindata.org/grapher/cohort-fertility-rate.metadata.json?v=1&csvType=full&useColumnShortNames=true",
+      "bytes": 1825,
+      "sha256": "38784b42c74e3ab0fd3c1e609a4b899d5d6e5d8dde45f11ecae0ca2d30584d16"
+    },
+    {
+      "name": "hfd-user-agreement.html",
+      "url": "https://www.humanfertility.org/Data/UserAgreement",
+      "bytes": 12415,
+      "sha256": "ce1a51e488c306afd7de1ae3e7f8cc4ab76ff94d5cadc3a24de859b342d35f5e"
+    },
+    {
+      "name": "wpp-fertility-rate.csv",
+      "url": "https://datahub.io/core/world-population-prospects (data/population-indicators.csv, estimates, HFD countries only)",
+      "bytes": 36440,
+      "sha256": "bf44bbfd7f8716fdcbfe81c38400059909cbe85bc2678159cb15d637a2a34d30"
+    }
+  ]
+}

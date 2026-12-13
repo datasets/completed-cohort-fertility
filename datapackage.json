@@ -1,0 +1,409 @@
+{
+  "name": "completed-cohort-fertility",
+  "title": "Completed Cohort Fertility: Children per Woman by Year of Birth, 36 Countries and Areas",
+  "description": "How many children women actually had over their lifetimes, by the year they were born, for 36 countries and areas, from the Human Fertility Database. Women born in the early 1970s in Spain, Italy and Japan had 1.40 to 1.45 children each, down from 2.1 to 2.6 for women born in 1940; in the United States they had 2.2. In 25 of the 28 countries and areas with figures for women born in 1970 or later, the latest cohort is below the replacement level of about 2.1. Alongside each cohort is the UN's yearly (period) fertility rate in the year those women turned 30, as a reference point: for women born 1960-75, completed fertility exceeded it in 373 of 385 comparisons, by about a quarter of a child on average.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "completed cohort fertility",
+    "lifetime fertility",
+    "children per woman",
+    "birth rate",
+    "fertility decline",
+    "total fertility rate",
+    "tempo effect",
+    "low fertility",
+    "Human Fertility Database",
+    "demography"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0. Human Fertility Database: \"The data constructed by the HFD are published under the CC BY 4.0 license.\" Credit: Human Fertility Database, Max Planck Institute for Demographic Research and Vienna Institute of Demography, via Our World in Data.",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "CC-BY-3.0",
+      "title": "Creative Commons Attribution 3.0 IGO (the IGO version of CC BY 3.0), for the UN period fertility rates (United Nations, World Population Prospects 2024).",
+      "path": "http://creativecommons.org/licenses/by/3.0/igo/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Human Fertility Database (2026), completed cohort fertility, with minor processing by Our World in Data (grapher: cohort-fertility-rate), retrieved 13 December 2026",
+      "path": "https://ourworldindata.org/grapher/cohort-fertility-rate"
+    },
+    {
+      "title": "HFD. Human Fertility Database. Max Planck Institute for Demographic Research (Germany) and Vienna Institute of Demography (Austria)",
+      "path": "https://www.humanfertility.org/"
+    },
+    {
+      "title": "United Nations, World Population Prospects 2024, total fertility rate (via DataHub core/world-population-prospects)",
+      "path": "https://datahub.io/core/world-population-prospects"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/cohort-fertility.csv",
+      "name": "cohort-fertility",
+      "title": "Completed fertility by country and year of birth, with the UN period rate when the cohort was 30",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country",
+          "birth_year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area, as the Human Fertility Database reports it (including East and West Germany, England and Wales, Scotland and Northern Ireland separately). France covers metropolitan France only. The United Kingdom and its constituent areas overlap."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code; empty for areas that are not countries in the UN series (East and West Germany, England and Wales, Scotland, Northern Ireland)."
+          },
+          {
+            "name": "birth_year",
+            "type": "year",
+            "description": "Year the women were born (the cohort)."
+          },
+          {
+            "name": "completed_fertility",
+            "type": "number",
+            "description": "Completed cohort fertility: average number of children born to women of this cohort over their whole reproductive lives, as estimated by the Human Fertility Database."
+          },
+          {
+            "name": "year_at_30",
+            "type": "year",
+            "description": "Year the cohort turned 30 (birth year plus 30)."
+          },
+          {
+            "name": "period_fertility_at_30",
+            "type": "number",
+            "description": "UN total fertility rate (children per woman implied by that year's age-specific birth rates) in the year the cohort turned 30. Period rates combine women of different ages and cohorts; this is a reference point, not a forecast of the cohort's own fertility. Empty for areas not in the UN series and for years before 1950."
+          },
+          {
+            "name": "difference",
+            "type": "number",
+            "description": "Completed fertility minus the period rate at 30. It does not measure postponement on its own."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/countries.csv",
+      "name": "countries",
+      "title": "Countries: range of cohorts, first, last and lowest completed fertility",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area, as the Human Fertility Database reports it (including East and West Germany, England and Wales, Scotland and Northern Ireland separately). France covers metropolitan France only. The United Kingdom and its constituent areas overlap."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code; empty for areas that are not countries in the UN series (East and West Germany, England and Wales, Scotland, Northern Ireland)."
+          },
+          {
+            "name": "first_cohort",
+            "type": "year",
+            "description": "First birth year with a figure."
+          },
+          {
+            "name": "last_cohort",
+            "type": "year",
+            "description": "Last birth year with a figure (women about 50 by the time of the latest data)."
+          },
+          {
+            "name": "first_completed_fertility",
+            "type": "number",
+            "description": "Completed fertility of the first cohort."
+          },
+          {
+            "name": "last_completed_fertility",
+            "type": "number",
+            "description": "Completed fertility of the last cohort."
+          },
+          {
+            "name": "lowest_completed_fertility",
+            "type": "number",
+            "description": "Lowest completed fertility of any cohort."
+          },
+          {
+            "name": "lowest_cohort",
+            "type": "year",
+            "description": "Birth year of that lowest cohort."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/selected-countries.csv",
+      "name": "selected-countries",
+      "title": "Completed fertility for six countries, by year of birth, 1930 onward",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "birth_year"
+        ],
+        "fields": [
+          {
+            "name": "birth_year",
+            "type": "year",
+            "description": "Year the women were born."
+          },
+          {
+            "name": "united_states",
+            "type": "number",
+            "description": "Completed fertility in United States, children per woman. Empty where the Human Fertility Database has no figure."
+          },
+          {
+            "name": "france",
+            "type": "number",
+            "description": "Completed fertility in France, children per woman. Empty where the Human Fertility Database has no figure."
+          },
+          {
+            "name": "sweden",
+            "type": "number",
+            "description": "Completed fertility in Sweden, children per woman. Empty where the Human Fertility Database has no figure."
+          },
+          {
+            "name": "japan",
+            "type": "number",
+            "description": "Completed fertility in Japan, children per woman. Empty where the Human Fertility Database has no figure."
+          },
+          {
+            "name": "italy",
+            "type": "number",
+            "description": "Completed fertility in Italy, children per woman. Empty where the Human Fertility Database has no figure."
+          },
+          {
+            "name": "spain",
+            "type": "number",
+            "description": "Completed fertility in Spain, children per woman. Empty where the Human Fertility Database has no figure."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "selected",
+      "title": "Women born in the early 1970s had 1.40 to 1.45 children each in Spain, Italy and Japan, and 2.2 in the US",
+      "resourceName": "selected-countries",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 44,
+        "marginRight": 100,
+        "x": {
+          "tickFormat": "d",
+          "label": "Year the women were born"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            1.2,
+            3.4
+          ],
+          "label": "Children per woman over her lifetime"
+        },
+        "marks": [
+          {
+            "type": "ruleY",
+            "staticData": [
+              {
+                "v": 2.1
+              }
+            ],
+            "y": "v",
+            "stroke": "#9ca3af",
+            "strokeDasharray": "4,3"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1931,
+                "v": 2.1,
+                "t": "Replacement level, about 2.1"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dy": -7,
+            "textAnchor": "start",
+            "fontSize": 10,
+            "fill": "#6b7280"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "united_states",
+            "stroke": "#1d4ed8",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 2.216,
+                "t": "United States"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 0,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#1d4ed8"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "france",
+            "stroke": "#047857",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 2.003,
+                "t": "France"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": -2,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#047857"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "sweden",
+            "stroke": "#7c3aed",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 1.965,
+                "t": "Sweden"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 8,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#7c3aed"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "japan",
+            "stroke": "#b91c1c",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 1.438,
+                "t": "Japan"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 0,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#b91c1c"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "italy",
+            "stroke": "#b45309",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 1.452,
+                "t": "Italy"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": -9,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#b45309"
+          },
+          {
+            "type": "line",
+            "x": "birth_year",
+            "y": "spain",
+            "stroke": "#111827",
+            "strokeWidth": 1.8
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "birth_year": 1974,
+                "v": 1.402,
+                "t": "Spain"
+              }
+            ],
+            "x": "birth_year",
+            "y": "v",
+            "text": "t",
+            "dx": 6,
+            "dy": 9,
+            "textAnchor": "start",
+            "fontSize": 11,
+            "fill": "#111827"
+          }
+        ]
+      }
+    }
+  ]
+}
